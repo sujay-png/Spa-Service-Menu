@@ -47,6 +47,8 @@ export function CustomerQrOverlay() {
 
     async function pollUnpaidInvoice() {
       try {
+        
+const fifteenMinsAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
         const { data: invData } = await supabase
           .from("spa_invoices")
           .select(
@@ -55,6 +57,7 @@ export function CustomerQrOverlay() {
           .eq("payment_status", "unpaid")
           .eq("payment_method", "UPI")
           .eq("notes", "QR_ACTIVE")
+          .gte("created_at", fifteenMinsAgo)
           .order("created_at", { ascending: false })
           .limit(1)
           .maybeSingle();
