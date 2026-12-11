@@ -48,7 +48,7 @@ export function CustomerQrOverlay() {
     async function pollUnpaidInvoice() {
       try {
         
-const fifteenMinsAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+const fifteenMinsAgo = new Date(Date.now() - 120 * 60 * 1000).toISOString();
         const { data: invData } = await supabase
           .from("spa_invoices")
           .select(
